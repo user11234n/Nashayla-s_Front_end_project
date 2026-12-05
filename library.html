@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Library details</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="favorites.js" defer></script>
     <script src="library.js" defer></script>
   </head>
   <body>
     <h1 id="library-name">Library</h1>
     <main>
       <a href="index.html">Back to libraries</a>
-      <p id="library-message" role="status"></p>
       <article id="library-details" hidden>
         <img id="library-image" alt="">
         <p>Location: <span id="library-location"></span></p>
         <p>Book quantity: <span id="library-book-count"></span></p>
-        <a id="edit-library" class="card_edit_button">Edit library</a>
+        <button id="save-library" type="button" aria-pressed="false">Save library</button>
+        <p id="save-message" role="status"></p>
       </article>
     </main>
   </body>

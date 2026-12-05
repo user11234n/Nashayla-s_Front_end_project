@@ -3,31 +3,25 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Add or edit a library</title>
+    <title>Library details</title>
     <link rel="stylesheet" href="styles.css">
     <script src="edit_libraries.js" defer></script>
   </head>
   <body>
-    <h1 id="page-title">Add a library</h1>
+    <nav class="lns_nav">
+      <div class="nav-wrapper">
+        <a href="view_libraries.html" class="brand-logo">
+          <img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_2/v1786973953/knoxschoolsorg/xvau4g2abw9zti617eco/LNSTEMColor3x.png" alt="L&amp;N STEM logo">
+          <span>L&amp;N STEM</span>
+        </a>
+        <h1 id="page-title" class="nav_title">Library details</h1>
+        <ul class="right">
+          <li><a href="view_libraries.html">Libraries</a></li>
+        </ul>
+      </div>
+    </nav>
     <main>
-      <a href="index.html">Back to libraries</a>
-      <form id="library-form">
-        <label for="name">Library name</label>
-        <input id="name" name="name" type="text" required>
-
-        <label for="locations">Location</label>
-        <input id="locations" name="locations" type="text" required>
-
-        <label for="book_q">Book quantity</label>
-        <input id="book_q" name="book_q" type="number" min="0" required>
-
-        <label for="libraryview">Image URL</label>
-        <input id="libraryview" name="libraryview" type="url">
-
-        <p id="form-message" role="status"></p>
-        <button type="submit">Save library</button>
-        <button type="button" id="delete-button" hidden>Delete library</button>
-      </form>
+      <a href="index.html" class="back_link">Back to libraries</a>
     </main>
   </body>
 </html>
