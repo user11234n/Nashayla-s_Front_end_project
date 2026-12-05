@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add or edit a library</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="edit_libraries.js" defer></script>
+  </head>
+  <body>
+    <h1 id="page-title">Add a library</h1>
+    <main>
+      <a href="index.html">Back to libraries</a>
+      <form id="library-form">
+        <label for="name">Library name</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="locations">Location</label>
+        <input id="locations" name="locations" type="text" required>
+
+        <label for="book_q">Book quantity</label>
+        <input id="book_q" name="book_q" type="number" min="0" required>
+
+        <label for="libraryview">Image URL</label>
+        <input id="libraryview" name="libraryview" type="url">
+
+        <p id="form-message" role="status"></p>
+        <button type="submit">Save library</button>
+        <button type="button" id="delete-button" hidden>Delete library</button>
+      </form>
+    </main>
+  </body>
+</html>

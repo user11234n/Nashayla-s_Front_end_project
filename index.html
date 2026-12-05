@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--remove this when done-->
+    <meta http-equiv="refresh" content="60">
+    <title>Library Locator</title>
+
+    <!--Google fonts connector-->>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!--Stylesheets and a stylesheet template-->
+    <link href="https://unpkg.com/sanitice.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <h1>Libraries</h1>
+    <!--This is a search bar since the web-app is technically a locator-->
+    <div class="search-container">
+        <input type="search" id="search-input" placeholder="search" aria-label="Search">
+
+    </div>
+
+    <main>
+        <!--This sets up the cards with the libraryview, name, and location-->
+            <section id="libraries" class="libraries-grid" aria-label="Libraries"></section>
+    </main>
+  <script src="view_libraries.js"></script>
+</body>
+</html>
