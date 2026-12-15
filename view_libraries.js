@@ -1,16 +1,20 @@
 const API_ORIGIN = "https://6afcac74892984c4494bdc3e.mockapi.io/api/v1/libraries";
 const READING_LIST_KEY = "readingList";
 const LEGACY_SAVED_LIBRARIES_KEY = "savedLibraryIds";
+
+// Keeps track of the library data and which page view is currently active.
 let allLibraries = [];
 let showingSavedLibraries = false;
 let searchBar = "";
 let editingReadingListIndex = null;
+
 // Loads the reading list from local storage.
 function getReadingList() {
   const readingList = JSON.parse(localStorage.getItem(READING_LIST_KEY) ?? "[]");
   if (!Array.isArray(readingList)) throw new Error("Reading list data is invalid.");
   return readingList;
 }
+
 // Displays each book in the reading list.
 function displayReadingList() {
   const container = document.getElementById("reading-list");
@@ -66,6 +70,7 @@ function displayReadingList() {
   });
 }
 
+// Converts old saved library IDs into the newer saved library object format.
 function migrateSavedLibraries() {
   const storedLibraries = getSavedLibraries();
   const hasFullLibraryObjects = storedLibraries.every(
@@ -85,9 +90,10 @@ function migrateSavedLibraries() {
   localStorage.removeItem(LEGACY_SAVED_LIBRARIES_KEY);
 }
 
-// Shows everything on main page and saved page and makes sure the seach bar is visible on main
+// Builds the library cards for either the all-libraries or saved-libraries view.
 function displayLibraries() {
   const container = document.getElementById("libraries");
+  const template = document.getElementById("library-card-template");
   const libraries = (showingSavedLibraries ? getSavedLibraries() : allLibraries)
     .filter((library) => {
       const matchesSearch = `${library.name} ${library.locations}`
@@ -108,36 +114,33 @@ function displayLibraries() {
   }
 
   libraries.forEach((library) => {
-    const card = document.createElement("article");
-    card.className = "library_card";
+    const card = template.content.firstElementChild.cloneNode(true);
     card.dataset.id = library.id;
 
-    const image = document.createElement("img");
+    const image = card.querySelector("img");
     image.src = library.libraryview;
     image.alt = library.name;
 
-    const name = document.createElement("h3");
+    const name = card.querySelector("h3");
     name.textContent = library.name;
 
-    const location = document.createElement("p");
+    const location = card.querySelector(".library-location");
     location.textContent = library.locations;
 
-    card.append(image, name, location);
     if (showingSavedLibraries) {
-      const bookCount = document.createElement("p");
+      const bookCount = card.querySelector(".library-book-count");
       bookCount.textContent = `Book quantity: ${library.book_q}`;
-      card.append(bookCount);
+      bookCount.hidden = false;
     } else {
-      const viewLink = document.createElement("a");
-      viewLink.className = "card_edit_button";
+      const viewLink = card.querySelector(".card_edit_button");
       viewLink.href = `library.html?id=${encodeURIComponent(library.id)}`;
-      viewLink.textContent = "View";
-      card.append(viewLink);
+      viewLink.hidden = false;
     }
     container.append(card);
   });
 }
 
+// Fetches library data from the API and updates the page.
 async function fetchLibraries() {
   const container = document.getElementById("libraries");
   if (!container) return;
@@ -155,6 +158,7 @@ async function fetchLibraries() {
   }
 }
 
+// Gets references to the page elements used by the library and reading list features.
 const librariesContainer = document.getElementById("libraries");
 const savedLibrariesButton = document.getElementById("saved-libraries-toggle");
 const searchInput = document.getElementById("search-input");
@@ -162,12 +166,14 @@ const readingListButton = document.getElementById("reading-list-button");
 const readingListForm = document.getElementById("reading-list-form");
 const readingListMessage = document.getElementById("reading-list-message");
 
+// Clears the reading list form and returns it to add-book mode.
 function resetReadingListForm() {
   editingReadingListIndex = null;
   readingListForm.reset();
   readingListForm.querySelector('button[type="submit"]').textContent = "Add book";
 }
-// This will filter through for the search bar
+
+// Opens a library detail page when a library card is clicked.
 if (librariesContainer) {
   librariesContainer.addEventListener("click", (event) => {
     if (showingSavedLibraries) return;
@@ -176,7 +182,8 @@ if (librariesContainer) {
     window.location.href = `library.html?id=${encodeURIComponent(card.dataset.id)}`;
   });
 }
-// Switches between the main page displaying all libraries to the saved libraries page
+
+// Switches between the all-libraries view and the saved-libraries view.
 if (savedLibrariesButton) {
   savedLibrariesButton.addEventListener("click", () => {
     showingSavedLibraries = !showingSavedLibraries;
@@ -184,7 +191,8 @@ if (savedLibrariesButton) {
       ? "Show all libraries"
       : "Saved libraries";
     savedLibrariesButton.setAttribute("aria-pressed", String(showingSavedLibraries));
-//Error handling I dont rlly understand actually
+
+    // Handles errors while switching to the saved-libraries view.
     try {
       displayLibraries();
     } catch (error) {
@@ -193,8 +201,8 @@ if (savedLibrariesButton) {
     }
   });
 }
-//Search filter basically just goes through if you type upper the filter automatically puts it in lower
-//also removes spaces trim is js version of strip in py
+
+// Filters library cards as the user types into the search bar.
 if (searchInput) {
   searchInput.addEventListener("input", () => {
     searchBar = searchInput.value.trim().toLowerCase();
@@ -208,12 +216,14 @@ if (searchInput) {
   });
 }
 
+// Sends the user to the reading list page.
 if (readingListButton) {
   readingListButton.addEventListener("click", () => {
     window.location.href = "reading_list.html";
   });
 }
 
+// Adds a new book or updates the book currently being edited.
 if (readingListForm) {
   readingListForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -242,6 +252,7 @@ if (readingListForm) {
   });
 }
 
+// Loads the library data and reading list once the page has finished loading.
 window.addEventListener("load", () => {
   fetchLibraries();
   if (document.getElementById("reading-list")) displayReadingList();
