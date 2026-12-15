@@ -10,12 +10,12 @@
 - 
 
 **Walk-Through Video Link:**
-- [Add your video link here]
+- https://drive.google.com/drive/folders/1SNsWV6KZLb5-XjxqeeP--QeDmV71q6zz?usp=sharing
 
 
 **Describe your app layout here or paste/link an image of your hand-drawn or digital wireframe:**
 
-- 
+- The Image layout will also be in that google drive
 
 
 
