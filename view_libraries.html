@@ -10,18 +10,16 @@
   </head>
   <body>
     <nav>
+    <div class="search-container">
+      <input type="search" id="search-input" placeholder="Search libraries" aria-label="Search libraries">
+      <button id="saved-libraries-toggle" type="button" aria-pressed="false">Saved libraries</button>
+      <button id="reading-list-button" type="button">Reading list</button>
+      <a href="view_libraries.html" class="home-button">Home</a>
+    </div>
       <h1 id="page-title">Library Locator</h1>
-      <ul>
-        <li><a href="view_libraries.html" class="home-button">Home</a></li>
-      </ul>
     </nav>
     <main>
       <section aria-labelledby="page-title">
-        <div class="search-container">
-          <input type="search" id="search-input" placeholder="Search libraries" aria-label="Search libraries">
-          <button id="saved-libraries-toggle" type="button" aria-pressed="false">Saved libraries</button>
-          <button id="reading-list-button" type="button">Reading list</button>
-        </div>
         <div id="libraries" class="libraries-grid" aria-label="Libraries"></div>
       </section>
     </main>
