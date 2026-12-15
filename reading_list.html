@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My reading list</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="favorites.js" defer></script>
+    <script src="view_libraries.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <a href="view_libraries.html" class="back-button">Back to libraries</a>
+      <section id="reading-list-page">
+        <h1>My reading list</h1>
+        <form id="reading-list-form">
+          <input name="title" type="text" placeholder="Book title" aria-label="Book title" required>
+          <input name="author" type="text" placeholder="Author" aria-label="Author" required>
+          <input name="coverUrl" type="url" placeholder="Book cover web address" aria-label="Book cover web address" required>
+          <button type="submit">Add book</button>
+        </form>
+        <p id="reading-list-message" role="status"></p>
+        <div id="reading-list" class="reading-list-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>

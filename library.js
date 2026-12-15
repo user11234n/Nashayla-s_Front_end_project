@@ -2,9 +2,12 @@ const API_ORIGIN = "https://6afcac74892984c4494bdc3e.mockapi.io/api/v1/libraries
 const libraryId = new URLSearchParams(window.location.search).get("id");
 const saveLibraryButton = document.getElementById("save-library");
 const saveMessage = document.getElementById("save-message");
+let currentLibrary = null;
 //saved or not saved...
 function updateSaveLibraryButton() {
-  const isSaved = getSavedLibraryIds().includes(String(libraryId));
+  const isSaved = getSavedLibraries().some(
+    (library) => String(library.id) === String(libraryId)
+  );
   saveLibraryButton.textContent = isSaved
     ? "Remove from saved libraries"
     : "Save library";
@@ -13,7 +16,7 @@ function updateSaveLibraryButton() {
 //pt2.
 saveLibraryButton.addEventListener("click", () => {
   try {
-    const isSaved = toggleSavedLibrary(libraryId);
+    const isSaved = toggleSavedLibrary(currentLibrary);
     updateSaveLibraryButton();
     saveMessage.textContent = isSaved
       ? "Library saved."
@@ -29,6 +32,7 @@ async function loadLibrary() {
     const response = await fetch(`${API_ORIGIN}/${encodeURIComponent(libraryId)}`);
     if (!response.ok) throw new Error(`Library request failed (${response.status})`);
     const library = await response.json();
+    currentLibrary = library;
 //information from the json make sure to get rid of clubs
 //also replaces the html version with the actual information
     document.title = library.name;

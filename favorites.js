@@ -1,25 +1,26 @@
-const SAVED_LIBRARIES_KEY = "savedLibraryIds";
-//Retreived the saved ids and returns them and their info but lists will have the same positional values as a string would
-function getSavedLibraryIds() {
-  const savedIds = JSON.parse(localStorage.getItem(SAVED_LIBRARIES_KEY) ?? "[]");
-  if (!Array.isArray(savedIds)) {
+const SAVED_LIBRARIES_KEY = "savedLibraries";
+
+function getSavedLibraries() {
+  const savedLibraries = JSON.parse(localStorage.getItem(SAVED_LIBRARIES_KEY) ?? "[]");
+  if (!Array.isArray(savedLibraries)) {
     throw new Error("Saved library data is invalid.");
   }
-  return savedIds.map(String);
+  return savedLibraries;
 }
-// Libraries will be saved
-function toggleSavedLibrary(id) {
-  const savedIds = getSavedLibraryIds();
-  const libraryId = String(id);
-  const index = savedIds.indexOf(libraryId);
 
-// This will add a library to the saved libraries but delete it if its already there
+function toggleSavedLibrary(library) {
+  const savedLibraries = getSavedLibraries();
+  const libraryId = String(library.id);
+  const index = savedLibraries.findIndex(
+    (savedLibrary) => String(savedLibrary.id) === libraryId
+  );
+
   if (index >= 0) {
-    savedIds.splice(index, 1);
+    savedLibraries.splice(index, 1);
   } else {
-    savedIds.push(libraryId);
+    savedLibraries.push(library);
   }
-//This saves the id and converts the list 
-  localStorage.setItem(SAVED_LIBRARIES_KEY, JSON.stringify(savedIds));
+
+  localStorage.setItem(SAVED_LIBRARIES_KEY, JSON.stringify(savedLibraries));
   return index < 0;
 }

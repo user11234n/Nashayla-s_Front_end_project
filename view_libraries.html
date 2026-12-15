@@ -9,23 +9,18 @@
     <script src="view_libraries.js" defer></script>
   </head>
   <body>
-    <nav class="lns_nav">
-      <div class="nav-wrapper">
-        <a href="view_libraries.html" class="brand-logo">
-          <img src="https://resources.finalsite.net/images/f_auto,q_auto,t_image_size_2/v1786973953/knoxschoolsorg/xvau4g2abw9zti617eco/LNSTEMColor3x.png" alt="L&amp;N STEM logo">
-          <span>L&amp;N STEM</span>
-        </a>
-        <h1 id="page-title" class="nav_title">Library Locator</h1>
-        <ul class="right">
-          <li class="active"><a href="view_libraries.html">Home</a></li>
-        </ul>
-      </div>
+    <nav>
+      <h1 id="page-title">Library Locator</h1>
+      <ul>
+        <li><a href="view_libraries.html" class="home-button">Home</a></li>
+      </ul>
     </nav>
-    <main id="home">
-      <section class="intro" aria-labelledby="page-title">
+    <main>
+      <section aria-labelledby="page-title">
         <div class="search-container">
           <input type="search" id="search-input" placeholder="Search libraries" aria-label="Search libraries">
           <button id="saved-libraries-toggle" type="button" aria-pressed="false">Saved libraries</button>
+          <button id="reading-list-button" type="button">Reading list</button>
         </div>
         <div id="libraries" class="libraries-grid" aria-label="Libraries"></div>
       </section>
